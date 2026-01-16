@@ -1,0 +1,18 @@
+Necesito resolver este problema planteado, genera el código en Scala usando programación funcional y reactiva para alguien que recién está aprendiendo el lenguaje.
+Tengo estos códigos de referencias usados en clase:
+
+// Ruta al archivo
+  val filePath = Path("src/main/resources/data/Goleadores_LigaPro_2019.csv")
+
+  val run: IO[Unit] =
+    val lecturaCSV: IO[List[Goleador]] = Files[IO]
+      .readAll(filePath)
+      .through(text.utf8.decode)
+      .through(decodeUsingHeaders[Goleador](';'))
+      .compile
+      .toList
+ lecturaCSV.flatMap{
+//logica
+detectar error 
+}.handleErrorWith { error =>
+      IO.println(s"Error procesando CSV: ${error.getMessage}")
